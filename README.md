@@ -1,99 +1,60 @@
-# 🚀 ADB Debloat Panel
+<div align="center">
 
-**ADB Debloat Panel** é uma ferramenta completa para gerenciamento de aplicativos Android através do ADB.
+# ADB Debloat Panel
 
-Projetado para ser rápido, intuitivo e seguro, o programa permite remover bloatwares, gerenciar aplicativos do sistema, fazer backup de APKs e muito mais, tudo por meio de uma interface moderna e sem a necessidade de instalar o ADB separadamente.
+**Remova bloatwares, gerencie aplicativos e faça backups do seu Android — tudo de uma única interface.**
 
----
+Uma ferramenta desktop construída com [Tauri](https://tauri.app/) + Rust que permite controle total sobre os aplicativos do seu dispositivo Android via ADB, sem precisar instalar nada no computador além do próprio programa.
 
-## ✨ Principais recursos
+![Windows](https://img.shields.io/badge/Plataforma-Windows%2010%2B-blue?style=flat-square)
+![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square&logo=tauri)
+![Rust](https://img.shields.io/badge/Rust-1.77%2B-orange?style=flat-square&logo=rust)
+![License](https://img.shields.io/badge/Licença-MIT-green?style=flat-square)
 
-* 📱 Detecção automática do dispositivo
-* ⚡ ADB integrado
-* 🧹 Debloat por categorias
-* 📦 Listagem de aplicativos do sistema e do usuário
-* 🔍 Pesquisa instantânea de aplicativos
-* 🖼️ Ícones reais dos aplicativos
-* ♻️ Reativação de aplicativos desabilitados
-* 🚫 Desabilitar aplicativos
-* 🗑️ Desinstalar aplicativos para o usuário atual
-* ⛔ Forçar parada de aplicativos
-* 📥 Backup de APK e XAPK
-* 📂 Acesso rápido aos backups
-* 🧭 Alteração do modo de navegação do Android
-* 📊 Progresso em tempo real das operações
-* 📝 Registro detalhado das ações executadas
+</div>
 
 ---
 
-## 📋 Requisitos
+## Recursos
 
-* Windows 10 ou superior
-* Dispositivo Android
-* Cabo USB
-* Depuração USB ativada
+### Gerenciamento de aplicativos
 
----
+| Recurso | Descrição |
+|---|---|
+| Detecção automática | Reconhece o dispositivo conectado via USB sem configuração manual |
+| Debloat por categorias | Pacotes organizados em **Samsung**, **Google**, **Knox**, **Facebook**, **Microsoft** e **Outros** |
+| Listagem completa | Exibe aplicativos do sistema (`-s`) e do usuário (`-3`) com indicação visual |
+| Busca instantânea | Filtragem em tempo real por nome do pacote |
+| Ícones reais | Extrai os ícones diretamente do APK instalado no dispositivo, com cache local |
 
-## 🚀 Como usar
+### Ações em lote
 
-1. Ative as **Opções do Desenvolvedor** no Android.
-2. Habilite a **Depuração USB**.
-3. Conecte o dispositivo ao computador.
-4. Autorize a conexão quando solicitado.
-5. Abra o **ADB Debloat Panel**.
-6. Aguarde o reconhecimento do aparelho.
-7. Escolha os aplicativos desejados e execute a ação.
+| Ação | Comando ADB equivalente |
+|---|---|
+| Desabilitar | `pm disable-user --user 0` |
+| Reabilitar | `pm enable` |
+| Forçar parada | `am force-stop` |
+| Desinstalar (usuário) | `pm uninstall --user 0` |
 
----
+### Backup de APKs
 
-## 📸 Capturas de tela
+- Exporta **APKs simples** (pacote único) ou **XAPK** (split APKs) para a pasta de Downloads
+- Acesso rápido à pasta de backups pelo botão integrado
+- Nomes sanitizados para evitar conflitos de sistema de arquivos
 
-Adicione aqui imagens do programa.
+### Navegação Android
 
-```text
-screenshots/
-├── home.png
-├── packages.png
-├── debloat.png
-└── backup.png
-```
+- Alterna entre os modos de navegação do Android (gestos / botões) diretamente pela interface
+- Leitura e gravação via `settings put/get secure navigation_mode`
 
----
+### Extras
 
-## ⚠️ Aviso
-
-O programa permite alterar componentes do sistema Android.
-
-Antes de desabilitar ou remover qualquer aplicativo, verifique sua função para evitar impactos no funcionamento do dispositivo.
-
-Algumas alterações podem exigir a reinicialização do aparelho.
+- **ADB integrado** — não é necessário instalar o ADB separadamente
+- **Icon Server** — aplicativo Android auxiliar instalado automaticamente no dispositivo para extração de ícones via `PackageManager` (resolve ícones de apps com recursos ofuscados pelo R8/ProGuard)
+- **Cache persistente** — ícones extraídos ficam salvos localmente e não precisam ser re-extraídos
+- **Progresso em tempo real** — cada operação emite eventos de progresso com contagem, pacote atual e taxa de sucesso
+- **Log detalhado** — registro de todos os comandos ADB executados com status (início / sucesso / falha)
 
 ---
 
-## 🛣️ Planejamento
-
-* [ ] Atualizações automáticas
-* [ ] Perfis de debloat personalizados
-* [ ] Exportação e importação de perfis
-* [ ] Filtros avançados
-* [ ] Modo Fastboot
-* [ ] Backup de configurações
-* [ ] Histórico de operações
-* [ ] Temas personalizados
-
----
-
-## 🐞 Relatar problemas
-
-Encontrou algum bug ou deseja sugerir uma melhoria?
-
-Abra uma **Issue** neste repositório com o máximo de detalhes possível.
-
----
-
-## ⭐ Apoie o projeto
-
-Se este projeto foi útil para você, deixe uma **⭐ Star** no repositório.
-
-Isso ajuda o projeto a crescer e incentiva o desenvolvimento de novas funcionalidades.
+## Arquitetura
